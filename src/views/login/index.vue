@@ -9,7 +9,7 @@
       <h1>体重管理系统</h1>
       <p>登录后进入控制台</p>
 
-      <el-form-item label="用户名">
+      <el-form-item class="login-field" label="用户名">
         <el-input
           v-model="form.username"
           autocomplete="username"
@@ -17,7 +17,7 @@
         />
       </el-form-item>
 
-      <el-form-item label="密码">
+      <el-form-item class="login-field" label="密码">
         <el-input
           v-model="form.password"
           autocomplete="current-password"
@@ -63,11 +63,16 @@ let Registrationflag = ref(false)
 </script>
 <style lang="scss" scoped>
 .logIn-btn{
+  margin-top: 36px;
   display: flex;
   justify-content:space-between;
   align-items: center;
   .el-button{
     width: 50%;
   }
+}
+
+.login-field {
+  margin-bottom: 24px;
 }
 </style>
