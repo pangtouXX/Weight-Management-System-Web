@@ -2,9 +2,9 @@
   <div class="app-shell">
     <aside class="app-sidebar">
       <div class="brand">Weight Manager</div>
-      <nav class="menu">
-        <RouterLink to="/index">首页</RouterLink>
-      </nav>
+      <el-menu class="menu" :default-active="route.path" router>
+        <el-menu-item index="/index">首页</el-menu-item>
+      </el-menu>
     </aside>
 
     <main class="app-main">
@@ -13,7 +13,7 @@
           <p class="eyebrow">体重管理系统</p>
           <h1>{{ route.meta.title || '控制台' }}</h1>
         </div>
-        <button type="button" @click="handleLogout">退出登录</button>
+        <el-button type="primary" plain @click="handleLogout">退出登录</el-button>
       </header>
 
       <section class="page-content">

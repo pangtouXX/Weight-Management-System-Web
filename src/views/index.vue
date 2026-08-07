@@ -1,21 +1,18 @@
 <template>
   <div class="dashboard">
-    <section class="stat-card">
-      <span>当前体重</span>
-      <strong>68.5 kg</strong>
+    <el-card class="stat-card" shadow="never">
+      <el-statistic title="当前体重" :value="68.5" suffix="kg" />
       <small>较上周 -0.8 kg</small>
-    </section>
+    </el-card>
 
-    <section class="stat-card">
-      <span>BMI</span>
-      <strong>22.4</strong>
+    <el-card class="stat-card" shadow="never">
+      <el-statistic title="BMI" :value="22.4" />
       <small>标准范围</small>
-    </section>
+    </el-card>
 
-    <section class="stat-card">
-      <span>本周记录</span>
-      <strong>5 次</strong>
+    <el-card class="stat-card" shadow="never">
+      <el-statistic title="本周记录" :value="5" suffix="次" />
       <small>继续保持</small>
-    </section>
+    </el-card>
   </div>
 </template>
