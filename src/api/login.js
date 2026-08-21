@@ -1,3 +1,5 @@
+import request from '@/utils/request'
+
 export async function login(userInfo) {
   return {
     data: {
@@ -21,4 +23,13 @@ export async function logout() {
   return {
     code: 200
   }
+}
+
+
+export function Registration(data) {
+  return request({
+    url: '/auth/register',
+    method: 'post',
+    data
+  })
 }

@@ -38,16 +38,16 @@
           <div class="gender-options">
             <div
               class="gender-option gender-option-male"
-              :class="{ active: form.gender === 'male' }"
-              @click="selectGender('male')"
+              :class="{ active: form.gender === 1 }"
+              @click="selectGender(1)"
             >
               <span class="gender-symbol">♂</span>
               <span>男</span>
             </div>
             <div
               class="gender-option gender-option-female"
-              :class="{ active: form.gender === 'female' }"
-              @click="selectGender('female')"
+              :class="{ active: form.gender === 2 }"
+              @click="selectGender(2)"
             >
               <span class="gender-symbol">♀</span>
               <span>女</span>
@@ -87,6 +87,8 @@
 
 <script setup>
 import { reactive, ref, watch } from 'vue'
+import { ElMessage } from 'element-plus'
+import { Registration } from '@/api/login.js'
 
 const visible = defineModel({ type: Boolean, default: false })
 const formRef = ref()
@@ -97,7 +99,7 @@ const form = reactive({
   password: '',
   nickname: '',
   email: '',
-  gender: '',
+  gender: null,
   height: '',
   weight: '',
   age: ''
@@ -106,7 +108,10 @@ const form = reactive({
 const rules = {
   username: [{ required: true, message: '请输入用户名', trigger: 'blur' }],
   nickname: [{ required: true, message: '请输入昵称', trigger: 'blur' }],
-  password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
+  password: [
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    { min: 8, message: '密码至少 8 位', trigger: 'blur' }
+  ],
   email: [
     { required: true, message: '请输入邮箱', trigger: 'blur' },
     { type: 'email', message: '请输入正确的邮箱', trigger: 'blur' }
@@ -144,6 +149,26 @@ const nextStep = async () => {
   if (activeStep.value < 2) {
     activeStep.value += 1
     return
+  }
+
+  if (activeStep.value === 2) {
+    try {
+      await Registration({
+        ...form,
+        height: Number(form.height),
+        weight: Number(form.weight),
+        age: Number(form.age)
+      })
+      ElMessage.success('注册成功')
+    } catch (error) {
+      const detail = error.response?.data?.detail
+      const message = Array.isArray(detail)
+        ? detail.map((item) => item.msg).join('；')
+        : detail || '注册失败，请检查填写信息'
+
+      ElMessage.error(message)
+      return
+    }
   }
 
   closeDialog()
