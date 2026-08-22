@@ -13,7 +13,7 @@
         <el-input
           v-model="form.username"
           autocomplete="username"
-          placeholder="admin"
+          placeholder="请输入用户名"
         />
       </el-form-item>
 
@@ -21,14 +21,14 @@
         <el-input
           v-model="form.password"
           autocomplete="current-password"
-          placeholder="任意密码"
+          placeholder="请输入密码"
           show-password
           type="password"
         />
       </el-form-item>
 
       <div class="logIn-btn">
-        <el-button native-type="submit" type="primary">登录</el-button>
+        <el-button :loading="loading" native-type="submit" type="primary">登录</el-button>
         <el-button type="primary" size="default" @click="Registrationflag = true">注册</el-button>
       </div>
     </el-form>
@@ -41,6 +41,7 @@
 import { ref } from 'vue'
 import { reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { ElMessage } from "element-plus";
 import { useUserStore } from "@/store/modules/user";
 import registration from "./dialog/registration.vue";
 
@@ -52,10 +53,23 @@ const form = reactive({
   username: "admin",
   password: "",
 });
+const loading = ref(false)
 
 async function handleLogin() {
-  await userStore.login(form);
-  router.push(route.query.redirect || "/");
+  if (loading.value) {
+    return
+  }
+
+  loading.value = true
+
+  try {
+    await userStore.login(form);
+    router.push(route.query.redirect || "/");
+  } catch (error) {
+    ElMessage.error(error?.response?.data?.message || error?.message || "登录失败，请检查账号和密码")
+  } finally {
+    loading.value = false
+  }
 }
 //====================注册===============
 let Registrationflag = ref(false)

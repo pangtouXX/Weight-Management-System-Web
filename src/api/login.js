@@ -1,28 +1,36 @@
 import request from '@/utils/request'
 
-export async function login(userInfo) {
-  return {
-    data: {
-      token: `demo-token-${userInfo.username || 'user'}`
+export function login(data) {
+  const formData = new URLSearchParams()
+
+  Object.entries(data).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) {
+      formData.append(key, value)
     }
-  }
-}
+  })
 
-export async function getInfo() {
-  return {
-    user: {
-      userName: '管理员',
-      avatar: ''
+  return request({
+    url: '/auth/login',
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded'
     },
-    roles: ['admin'],
-    permissions: ['*:*:*']
-  }
+    data: formData
+  })
 }
 
-export async function logout() {
-  return {
-    code: 200
-  }
+export function getInfo() {
+  return request({
+    url: '/auth/me',
+    method: 'get'
+  })
+}
+
+export function logout() {
+  return request({
+    url: '/auth/logout',
+    method: 'post'
+  })
 }
 
 
